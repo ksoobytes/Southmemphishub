@@ -1,0 +1,65 @@
+
+-- SOUTH MEMPHIS HUB
+-- Version 1.0
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local mouse = player:GetMouse()
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "SouthMemphisHub"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.fromOffset(270, 300)
+frame.Position = UDim2.new(0.5, -135, 0.5, -150)
+frame.BackgroundColor3 = Color3.fromRGB(18,18,18)
+frame.Active = true
+frame.Draggable = true
+frame.Parent = gui
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1,0,0,45)
+title.BackgroundColor3 = Color3.fromRGB(150,20,20)
+title.Text = "SOUTH MEMPHIS HUB"
+title.TextColor3 = Color3.new(1,1,1)
+title.TextSize = 18
+title.Parent = frame
+
+local function button(name, y, callback)
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(0.9,0,0,38)
+    b.Position = UDim2.new(0.05,0,0,y)
+    b.BackgroundColor3 = Color3.fromRGB(45,45,45)
+    b.TextColor3 = Color3.new(1,1,1)
+    b.Text = name
+    b.Parent = frame
+    b.MouseButton1Click:Connect(callback)
+end
+
+local teleportMode = false
+
+button("MAP CLICK TELEPORT",60,function()
+    teleportMode = not teleportMode
+end)
+
+mouse.Button1Down:Connect(function()
+    if teleportMode and mouse.Hit then
+        local root = player.Character
+            and player.Character:FindFirstChild("HumanoidRootPart")
+
+        if root then
+            root.CFrame = mouse.Hit + Vector3.new(0,4,0)
+            teleportMode = false
+        end
+    end
+end)
+
+button("CLOSE HUB",110,function()
+    gui.Enabled = false
+end)
+
+button("REOPEN HUB",160,function()
+    gui.Enabled = true
+end)
